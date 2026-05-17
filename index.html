@@ -1,0 +1,881 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>fronsprojects — interior design studio</title>
+<meta name="description" content="fronsprojects — Interior Design Studio. Wir gestalten Räume, die sich anfühlen. Raumkonzeption, Farbberatung, Materialberatung und Projektsteuerung.">
+<meta property="og:title" content="fronsprojects — interior design studio">
+<meta property="og:description" content="Wir gestalten Räume, die sich anfühlen.">
+<meta property="og:type" content="website">
+<link rel="icon" type="image/svg+xml" href="assets/logos/logo-short-black.svg">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,200;0,300;0,400;0,500;0,600;0,700;0,800;1,200;1,300;1,400&display=swap" rel="stylesheet">
+<style>
+/* ============================= */
+/* RESET & BASE                   */
+/* ============================= */
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+:root {
+  --beige: #e5ddd0;
+  --greige: #ddd4c4;
+  --sand: #c8bba8;
+  --warm: #b5a691;
+  --dark: #0b0b0b;
+  --dark2: #111111;
+  --white: #f7f4ef;
+  --accent: #a99880;
+  --text-dark: #282420;
+  --text-light: rgba(247,244,239,0.8);
+  --text-muted: #8c8174;
+  --text-muted-light: rgba(247,244,239,0.45);
+}
+html { scroll-behavior: auto; }
+body { font-family: 'Poppins', sans-serif; background: var(--beige); color: var(--text-dark); overflow-x: hidden; }
+img { display: block; max-width: 100%; }
+a { text-decoration: none; }
+
+/* ============================= */
+/* HEADER                         */
+/* ============================= */
+header {
+  position: fixed; top: 0; left: 0; width: 100%; z-index: 1000;
+  padding: 28px 48px;
+  display: flex; justify-content: space-between; align-items: center;
+  transition: padding 0.4s;
+}
+.logo-img { height: 28px; width: auto; transition: opacity 0.4s; }
+.logo-dark { display: block; }
+.logo-light { display: none; }
+header.on-dark .logo-dark { display: none; }
+header.on-dark .logo-light { display: block; }
+
+nav { display: flex; gap: 24px; align-items: center; }
+nav a {
+  font-size: 10px; letter-spacing: 2.5px; text-transform: uppercase;
+  font-weight: 500; transition: opacity 0.3s;
+  color: var(--text-dark);
+}
+nav a:hover { opacity: 0.4; }
+header.on-dark nav a { color: var(--text-light); }
+
+.lang-toggle {
+  font-size: 10px; letter-spacing: 1.5px; font-weight: 500;
+  cursor: pointer; user-select: none;
+  color: var(--text-muted);
+}
+header.on-dark .lang-toggle { color: var(--text-muted-light); }
+.lang-toggle .active { color: var(--text-dark); font-weight: 600; }
+header.on-dark .lang-toggle .active { color: var(--white); }
+
+/* Mobile menu button */
+.menu-btn { display: none; background: none; border: none; cursor: pointer; padding: 8px; }
+.menu-btn span { display: block; width: 24px; height: 2px; background: var(--text-dark); margin: 5px 0; transition: all 0.3s; }
+header.on-dark .menu-btn span { background: var(--white); }
+
+/* ============================= */
+/* HERO                           */
+/* ============================= */
+.hero {
+  position: relative; height: 100vh; overflow: hidden;
+  background: var(--beige);
+}
+.hero video {
+  position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+  object-fit: cover; opacity: 0.3;
+}
+.hero-content {
+  position: absolute; bottom: 10vh; left: 48px; z-index: 2;
+  max-width: 750px;
+}
+.hero-content h1 {
+  font-size: clamp(44px, 6vw, 82px); font-weight: 300;
+  text-transform: lowercase; line-height: 1.08;
+}
+.hero-content h1 .word {
+  display: inline-block; opacity: 0; transform: translateY(60px) rotate(2deg);
+  animation: wordReveal 0.9s cubic-bezier(0.22,1,0.36,1) forwards;
+}
+.hero-content h1 .word:nth-child(1) { animation-delay: 0.1s; }
+.hero-content h1 .word:nth-child(2) { animation-delay: 0.18s; }
+.hero-content h1 .word:nth-child(3) { animation-delay: 0.26s; }
+.hero-content h1 .word:nth-child(4) { animation-delay: 0.34s; font-weight: 600; font-style: italic; }
+.hero-content h1 .word:nth-child(5) { animation-delay: 0.42s; }
+.hero-content h1 .word:nth-child(6) { animation-delay: 0.5s; font-weight: 600; font-style: italic; }
+.hero-cta {
+  margin-top: 36px; display: inline-block;
+  padding: 14px 40px; border: 1px solid var(--text-dark);
+  font-size: 10px; letter-spacing: 3px; text-transform: uppercase;
+  font-weight: 600; color: var(--text-dark);
+  opacity: 0; animation: fadeIn 0.8s 0.7s forwards;
+  transition: background 0.3s, color 0.3s;
+}
+.hero-cta:hover { background: var(--text-dark); color: var(--beige); }
+.hero-scroll {
+  position: absolute; bottom: 36px; left: 50%; transform: translateX(-50%);
+  z-index: 2; display: flex; flex-direction: column; align-items: center; gap: 8px;
+}
+.hero-scroll span {
+  font-size: 9px; letter-spacing: 3px; text-transform: uppercase;
+  color: var(--text-muted); font-weight: 500;
+}
+.scroll-line {
+  width: 1px; height: 44px;
+  background: linear-gradient(var(--accent), transparent);
+  animation: scrollPulse 2s ease-in-out infinite;
+}
+
+/* ============================= */
+/* GENERAL SECTION STYLES         */
+/* ============================= */
+.s-beige { background: var(--beige); }
+.s-dark { background: var(--dark); color: var(--white); }
+.s-pad { padding: 120px 48px; }
+.eyebrow {
+  font-size: 10px; letter-spacing: 4px; text-transform: uppercase;
+  font-weight: 500; color: var(--text-muted); margin-bottom: 18px;
+}
+.s-dark .eyebrow { color: var(--accent); }
+h2 {
+  font-size: clamp(32px, 4vw, 54px); font-weight: 300;
+  text-transform: lowercase; line-height: 1.25;
+}
+h2 em { font-weight: 600; font-style: italic; }
+
+/* ============================= */
+/* MUSTERZIMMER (Split layout)    */
+/* ============================= */
+.split {
+  display: grid; grid-template-columns: 1fr 1fr;
+  min-height: 85vh;
+}
+.split-image { position: relative; overflow: hidden; }
+.split-image img {
+  width: 100%; height: 100%; object-fit: cover;
+  transition: transform 1.6s cubic-bezier(0.22,1,0.36,1);
+}
+.split-image:hover img { transform: scale(1.04); }
+.split-text {
+  display: flex; flex-direction: column; justify-content: center;
+  padding: 80px 64px;
+}
+.split-text p {
+  font-size: 14px; line-height: 1.9; color: var(--text-muted);
+  font-weight: 300; max-width: 460px; margin-top: 20px;
+}
+
+/* ============================= */
+/* TEXT BAND                      */
+/* ============================= */
+.text-band {
+  padding: 100px 48px; text-align: center;
+}
+.text-band h2 {
+  font-size: clamp(32px, 4.5vw, 64px); font-weight: 200;
+  max-width: 1000px; margin: 0 auto;
+}
+
+/* ============================= */
+/* LEISTUNGEN                     */
+/* ============================= */
+.leistungen-inner { max-width: 1400px; margin: 0 auto; }
+.leistungen-head { margin-bottom: 56px; }
+.leistungen-cards {
+  display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px;
+}
+.l-card {
+  padding: 40px 28px; border: 1px solid rgba(40,36,32,0.08);
+  background: rgba(255,255,255,0.25);
+  transition: all 0.5s; position: relative; overflow: hidden;
+}
+.l-card::before {
+  content: ''; position: absolute; bottom: 0; left: 0;
+  width: 100%; height: 3px; background: var(--accent);
+  transform: scaleX(0); transition: transform 0.5s; transform-origin: left;
+}
+.l-card:hover { transform: translateY(-6px); background: rgba(255,255,255,0.55); }
+.l-card:hover::before { transform: scaleX(1); }
+.l-card .num { font-size: 11px; font-weight: 600; color: var(--accent); margin-bottom: 20px; }
+.l-card h3 {
+  font-size: 20px; font-weight: 400; text-transform: lowercase;
+  margin-bottom: 12px;
+}
+.l-card p { font-size: 13px; line-height: 1.8; color: var(--text-muted); font-weight: 300; }
+
+/* ============================= */
+/* DER DESIGNER                   */
+/* ============================= */
+.designer-hero {
+  position: relative; height: 85vh; overflow: hidden;
+  display: flex; align-items: flex-end;
+}
+.designer-hero img {
+  position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+  object-fit: cover;
+}
+.designer-hero-overlay {
+  position: absolute; inset: 0;
+  background: linear-gradient(transparent 30%, rgba(229,221,208,0.95) 85%);
+}
+.designer-hero-content {
+  position: relative; z-index: 2; padding: 0 48px 56px;
+  max-width: 720px;
+}
+.designer-hero-content p {
+  font-size: 14px; line-height: 1.9; color: var(--text-muted);
+  font-weight: 300; margin-top: 16px;
+}
+
+/* ============================= */
+/* TRANSITION SECTIONS            */
+/* ============================= */
+.transition-section {
+  position: relative; height: 100vh; overflow: hidden;
+  display: flex; align-items: center; justify-content: center;
+}
+.transition-layer {
+  position: absolute; inset: 0;
+  clip-path: polygon(0 100%, 100% 100%, 100% 100%, 0 100%);
+}
+.transition-text {
+  position: relative; z-index: 3;
+  font-size: clamp(26px, 4vw, 56px); font-weight: 200;
+  text-transform: lowercase; opacity: 0;
+  text-align: center; line-height: 1.3;
+}
+.transition-text em { font-weight: 600; font-style: italic; }
+
+/* ============================= */
+/* PORTFOLIO (dark)               */
+/* ============================= */
+.portfolio-inner { max-width: 1400px; margin: 0 auto; }
+.portfolio-head { text-align: center; margin-bottom: 72px; }
+.portfolio-head h2 { color: var(--white); }
+.grid-portfolio {
+  display: grid; gap: 18px;
+  grid-template-columns: repeat(3, 1fr);
+  grid-auto-rows: 300px;
+}
+.gp-item { position: relative; overflow: hidden; cursor: pointer; display: block; color: inherit; }
+.gp-item img {
+  width: 100%; height: 100%; object-fit: cover;
+  filter: brightness(0.75);
+  transition: transform 1.2s cubic-bezier(0.22,1,0.36,1), filter 0.5s;
+}
+.gp-item:hover img { transform: scale(1.08); filter: brightness(1); }
+.gp-label {
+  position: absolute; bottom: 0; left: 0; width: 100%;
+  padding: 28px 22px;
+  background: linear-gradient(transparent, rgba(0,0,0,0.6));
+  opacity: 0; transform: translateY(8px); transition: all 0.5s;
+}
+.gp-item:hover .gp-label { opacity: 1; transform: translateY(0); }
+.gp-label h3 { font-size: 17px; font-weight: 400; text-transform: lowercase; color: white; }
+.gp-label span { font-size: 9px; letter-spacing: 2px; text-transform: uppercase; color: var(--accent); font-weight: 500; }
+.gp-wide { grid-column: span 2; }
+.gp-tall { grid-row: span 2; }
+
+/* ============================= */
+/* KONTAKT                        */
+/* ============================= */
+.kontakt-inner {
+  max-width: 1000px; margin: 0 auto;
+  display: grid; grid-template-columns: 1fr 1fr; gap: 72px;
+}
+.kontakt-left h2 { margin-bottom: 18px; }
+.kontakt-left p {
+  font-size: 14px; line-height: 1.8; color: var(--text-muted);
+  font-weight: 300; margin-bottom: 36px;
+}
+.kontakt-meta { display: flex; flex-direction: column; gap: 16px; }
+.kontakt-meta .lab {
+  font-size: 9px; letter-spacing: 3px; text-transform: uppercase;
+  color: var(--text-muted); font-weight: 500;
+}
+.kontakt-meta a, .kontakt-meta span {
+  font-size: 15px; color: var(--text-dark); font-weight: 300;
+}
+.kontakt-right input, .kontakt-right textarea {
+  width: 100%; padding: 16px 18px; margin-bottom: 14px;
+  border: 1px solid rgba(40,36,32,0.1);
+  background: rgba(255,255,255,0.4);
+  font-family: 'Poppins', sans-serif; font-size: 13px;
+  color: var(--text-dark); outline: none; font-weight: 300;
+  transition: border-color 0.3s;
+}
+.kontakt-right input:focus, .kontakt-right textarea:focus { border-color: var(--accent); }
+.kontakt-right input::placeholder, .kontakt-right textarea::placeholder { color: var(--sand); }
+.kontakt-right textarea { min-height: 110px; resize: vertical; }
+.btn-submit {
+  padding: 16px 52px; background: var(--text-dark); color: var(--beige);
+  font-family: 'Poppins', sans-serif; font-size: 10px;
+  letter-spacing: 3px; text-transform: uppercase; font-weight: 600;
+  border: none; cursor: pointer; transition: background 0.3s;
+}
+.btn-submit:hover { background: var(--accent); }
+
+/* ============================= */
+/* FOOTER                         */
+/* ============================= */
+footer {
+  padding: 48px; border-top: 1px solid rgba(40,36,32,0.08);
+  background: var(--beige);
+}
+.footer-top {
+  display: flex; justify-content: space-between; align-items: center;
+  margin-bottom: 32px;
+}
+.footer-logo { height: 22px; }
+.footer-links { display: flex; gap: 28px; }
+.footer-links a {
+  font-size: 10px; letter-spacing: 1.5px; text-transform: uppercase;
+  font-weight: 500; color: var(--text-muted);
+  transition: color 0.3s;
+}
+.footer-links a:hover { color: var(--text-dark); }
+.footer-bottom {
+  display: flex; justify-content: space-between;
+  font-size: 11px; color: var(--text-muted); font-weight: 300;
+}
+
+/* ============================= */
+/* IMPRESSUM / DATENSCHUTZ        */
+/* ============================= */
+.legal-overlay {
+  position: fixed; inset: 0; z-index: 2000;
+  background: rgba(11,11,11,0.6); backdrop-filter: blur(6px);
+  display: none; align-items: center; justify-content: center;
+}
+.legal-overlay.active { display: flex; }
+.legal-box {
+  background: var(--beige); max-width: 700px; width: 90%;
+  max-height: 80vh; overflow-y: auto; padding: 48px;
+  position: relative;
+}
+.legal-box h2 { font-size: 28px; margin-bottom: 24px; text-transform: lowercase; }
+.legal-box p { font-size: 14px; line-height: 1.8; color: var(--text-muted); font-weight: 300; margin-bottom: 16px; }
+.legal-close {
+  position: absolute; top: 20px; right: 20px;
+  background: none; border: none; font-size: 24px; cursor: pointer;
+  color: var(--text-dark);
+}
+
+/* ============================= */
+/* SCROLL ANIMATIONS              */
+/* ============================= */
+.reveal {
+  opacity: 0; transform: translateY(70px);
+  transition: opacity 1s cubic-bezier(0.22,1,0.36,1),
+              transform 1s cubic-bezier(0.22,1,0.36,1);
+}
+.reveal.vis { opacity: 1; transform: translateY(0); }
+
+.reveal-left {
+  opacity: 0; transform: translateX(-70px);
+  transition: opacity 1s cubic-bezier(0.22,1,0.36,1),
+              transform 1s cubic-bezier(0.22,1,0.36,1);
+}
+.reveal-left.vis { opacity: 1; transform: translateX(0); }
+
+.clip-up {
+  clip-path: inset(100% 0 0 0);
+  transition: clip-path 1.4s cubic-bezier(0.77,0,0.175,1);
+}
+.clip-up.vis { clip-path: inset(0 0 0 0); }
+
+.scale-in {
+  opacity: 0; transform: scale(0.88);
+  transition: opacity 0.8s, transform 1.2s cubic-bezier(0.22,1,0.36,1);
+}
+.scale-in.vis { opacity: 1; transform: scale(1); }
+
+.stagger { transition-delay: var(--d, 0s); }
+
+/* ============================= */
+/* KEYFRAMES                      */
+/* ============================= */
+@keyframes wordReveal { to { opacity: 1; transform: translateY(0) rotate(0deg); } }
+@keyframes fadeIn { to { opacity: 1; } }
+@keyframes scrollPulse {
+  0%, 100% { opacity: 0.3; transform: scaleY(0.5); transform-origin: top; }
+  50% { opacity: 1; transform: scaleY(1); }
+}
+
+/* ============================= */
+/* RESPONSIVE                     */
+/* ============================= */
+@media (max-width: 1024px) {
+  .leistungen-cards { grid-template-columns: 1fr 1fr; }
+  .grid-portfolio { grid-template-columns: 1fr 1fr; grid-auto-rows: 260px; }
+  .gp-wide { grid-column: span 2; }
+  .gp-tall { grid-row: auto; }
+}
+@media (max-width: 768px) {
+  header { padding: 20px 24px; }
+  nav { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100vh;
+    flex-direction: column; justify-content: center; align-items: center; gap: 24px;
+    background: var(--beige); z-index: 999; }
+  nav.open { display: flex; }
+  header.on-dark nav.open { background: var(--dark); }
+  nav a { font-size: 14px; letter-spacing: 3px; }
+  .menu-btn { display: block; z-index: 1001; }
+  .s-pad { padding: 80px 24px; }
+  .split { grid-template-columns: 1fr; }
+  .split-text { padding: 48px 24px; }
+  .hero-content { left: 24px; bottom: 12vh; }
+  .leistungen-cards { grid-template-columns: 1fr; }
+  .grid-portfolio { grid-template-columns: 1fr; grid-auto-rows: 240px; }
+  .gp-wide, .gp-tall { grid-column: auto; grid-row: auto; }
+  .kontakt-inner { grid-template-columns: 1fr; gap: 40px; }
+  .designer-hero { height: 70vh; }
+  .footer-top { flex-direction: column; gap: 20px; text-align: center; }
+  .footer-bottom { flex-direction: column; gap: 8px; text-align: center; }
+}
+</style>
+</head>
+<body>
+
+<!-- ============================= -->
+<!-- HEADER                         -->
+<!-- ============================= -->
+<header id="header">
+  <a href="#start">
+    <img src="assets/logos/logo-full-black.svg" alt="fronsprojects" class="logo-img logo-dark">
+    <img src="assets/logos/logo-full-white.svg" alt="fronsprojects" class="logo-img logo-light">
+  </a>
+  <nav id="mainNav">
+    <a href="#musterzimmer" data-de="MUSTERZIMMER" data-en="SHOWROOM">MUSTERZIMMER</a>
+    <a href="#leistungen" data-de="LEISTUNGEN" data-en="SERVICES">LEISTUNGEN</a>
+    <a href="#designer" data-de="DER DESIGNER" data-en="THE DESIGNER">DER DESIGNER</a>
+    <a href="#portfolio" data-de="PORTFOLIO" data-en="PORTFOLIO">PORTFOLIO</a>
+    <a href="#kontakt" data-de="KONTAKT" data-en="CONTACT">KONTAKT</a>
+    <div class="lang-toggle" id="langToggle">
+      <span class="active" data-lang="de">DE</span> | <span data-lang="en">EN</span>
+    </div>
+  </nav>
+  <button class="menu-btn" id="menuBtn" aria-label="Menu">
+    <span></span><span></span><span></span>
+  </button>
+</header>
+
+<!-- ============================= -->
+<!-- HERO                           -->
+<!-- ============================= -->
+<section class="hero" id="start">
+  <video autoplay muted loop playsinline poster="https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?w=1600&q=80">
+    <source src="https://cdn.coverr.co/videos/coverr-luxury-hotel-lobby-5765/1080p.mp4" type="video/mp4">
+  </video>
+  <div class="hero-content">
+    <h1>
+      <span class="word" data-de="wir " data-en="we ">wir </span>
+      <span class="word" data-de="gestalten " data-en="create ">gestalten </span>
+      <span class="word" data-de="räume, " data-en="spaces ">räume, </span>
+      <span class="word" data-de="die " data-en="that ">die </span>
+      <span class="word" data-de="sich " data-en="feel ">sich </span>
+      <span class="word" data-de="anfühlen" data-en="like home">anfühlen</span>
+    </h1>
+    <a href="#kontakt" class="hero-cta" data-de="PROJEKT STARTEN" data-en="START A PROJECT">PROJEKT STARTEN</a>
+  </div>
+  <div class="hero-scroll">
+    <span data-de="ENTDECKEN" data-en="EXPLORE">ENTDECKEN</span>
+    <div class="scroll-line"></div>
+  </div>
+</section>
+
+<!-- ============================= -->
+<!-- MUSTERZIMMER                   -->
+<!-- ============================= -->
+<section id="musterzimmer" class="s-beige">
+  <div class="split">
+    <div class="split-image clip-up">
+      <img src="https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?w=900&q=80" alt="Wohnzimmer Musterzimmer" loading="lazy">
+    </div>
+    <div class="split-text reveal">
+      <p class="eyebrow" data-de="MUSTERZIMMER" data-en="SHOWROOM">MUSTERZIMMER</p>
+      <h2 data-de="betreten sie unsere <em>visionen</em>" data-en="step into our <em>visions</em>">betreten sie unsere <em>visionen</em></h2>
+      <p data-de="Unsere Musterzimmer laden Sie ein, Interior Design mit allen Sinnen zu erleben. Hier können Sie Materialien anfassen, Farbwelten auf sich wirken lassen und sich für Ihr eigenes Projekt inspirieren lassen." data-en="Our showrooms invite you to experience interior design with all your senses. Touch materials, immerse yourself in color worlds, and find inspiration for your own project.">Unsere Musterzimmer laden Sie ein, Interior Design mit allen Sinnen zu erleben. Hier können Sie Materialien anfassen, Farbwelten auf sich wirken lassen und sich für Ihr eigenes Projekt inspirieren lassen.</p>
+    </div>
+  </div>
+  <div class="split">
+    <div class="split-text reveal-left">
+      <h2 data-de="jeder raum erzählt eine <em>geschichte</em>" data-en="every room tells a <em>story</em>">jeder raum erzählt eine <em>geschichte</em></h2>
+      <p data-de="Vom puristischen Schlafzimmer bis zur warmen Wohnküche — erleben Sie, wie durchdachtes Design den Alltag verändert." data-en="From purist bedrooms to warm kitchens — experience how thoughtful design transforms everyday life.">Vom puristischen Schlafzimmer bis zur warmen Wohnküche — erleben Sie, wie durchdachtes Design den Alltag verändert.</p>
+    </div>
+    <div class="split-image clip-up stagger" style="--d:0.2s;">
+      <img src="https://images.unsplash.com/photo-1616486338812-3dadae4b4ace?w=900&q=80" alt="Schlafzimmer Musterzimmer" loading="lazy">
+    </div>
+  </div>
+</section>
+
+<!-- ============================= -->
+<!-- TEXT BAND                      -->
+<!-- ============================= -->
+<div class="text-band s-beige reveal">
+  <h2 data-de="design beginnt dort, wo <em>funktion</em> auf <em>emotion</em> trifft" data-en="design begins where <em>function</em> meets <em>emotion</em>">design beginnt dort, wo <em>funktion</em> auf <em>emotion</em> trifft</h2>
+</div>
+
+<!-- ============================= -->
+<!-- LEISTUNGEN                     -->
+<!-- ============================= -->
+<section class="s-beige s-pad" id="leistungen">
+  <div class="leistungen-inner">
+    <div class="leistungen-head reveal">
+      <p class="eyebrow" data-de="LEISTUNGEN" data-en="SERVICES">LEISTUNGEN</p>
+      <h2 data-de="was wir für sie tun" data-en="what we do for you">was wir für sie tun</h2>
+    </div>
+    <div class="leistungen-cards">
+      <div class="l-card reveal stagger" style="--d:0.05s;">
+        <div class="num">01</div>
+        <h3 data-de="raumgestaltung" data-en="space design">raumgestaltung</h3>
+        <p data-de="Ganzheitliche Planung Ihrer Wohn- und Geschäftsräume — vom ersten Entwurf bis zum letzten Detail." data-en="Holistic planning of your living and commercial spaces — from the first draft to the final detail.">Ganzheitliche Planung Ihrer Wohn- und Geschäftsräume — vom ersten Entwurf bis zum letzten Detail.</p>
+      </div>
+      <div class="l-card reveal stagger" style="--d:0.12s;">
+        <div class="num">02</div>
+        <h3 data-de="farbberatung" data-en="color consulting">farbberatung</h3>
+        <p data-de="Die richtige Farbpalette verändert alles. Wir finden die Töne, die zu Ihrem Raum und Ihrer Persönlichkeit passen." data-en="The right color palette changes everything. We find the tones that match your space and personality.">Die richtige Farbpalette verändert alles. Wir finden die Töne, die zu Ihrem Raum und Ihrer Persönlichkeit passen.</p>
+      </div>
+      <div class="l-card reveal stagger" style="--d:0.19s;">
+        <div class="num">03</div>
+        <h3 data-de="möbel & materialien" data-en="furniture & materials">möbel & materialien</h3>
+        <p data-de="Kuratierte Auswahl hochwertiger Möbel, Stoffe und Materialien — abgestimmt auf Ihr Budget und Ihren Stil." data-en="Curated selection of high-quality furniture, fabrics, and materials — tailored to your budget and style.">Kuratierte Auswahl hochwertiger Möbel, Stoffe und Materialien — abgestimmt auf Ihr Budget und Ihren Stil.</p>
+      </div>
+      <div class="l-card reveal stagger" style="--d:0.26s;">
+        <div class="num">04</div>
+        <h3 data-de="projektsteuerung" data-en="project management">projektsteuerung</h3>
+        <p data-de="Koordination aller Gewerke von der Idee bis zur Schlüsselübergabe. Sie lehnen sich zurück — wir kümmern uns." data-en="Coordination of all trades from concept to handover. You sit back — we take care of it.">Koordination aller Gewerke von der Idee bis zur Schlüsselübergabe. Sie lehnen sich zurück — wir kümmern uns.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================= -->
+<!-- DER DESIGNER                   -->
+<!-- ============================= -->
+<div class="designer-hero clip-up" id="designer">
+  <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=1200&q=80" alt="Der Designer" loading="lazy">
+  <div class="designer-hero-overlay"></div>
+  <div class="designer-hero-content reveal">
+    <p class="eyebrow" data-de="DER DESIGNER" data-en="THE DESIGNER">DER DESIGNER</p>
+    <h2 data-de="ich glaube daran, dass jeder raum eine <em>seele</em> hat" data-en="i believe every room has a <em>soul</em>">ich glaube daran, dass jeder raum eine <em>seele</em> hat</h2>
+    <p data-de="Seit über zehn Jahren gestalte ich Räume, die mehr als nur schön sind. Sie erzählen die Geschichte der Menschen, die in ihnen leben. Mein Ansatz: zuhören, verstehen, dann gestalten." data-en="For over ten years, I've been designing spaces that are more than just beautiful. They tell the story of the people who live in them. My approach: listen, understand, then design.">Seit über zehn Jahren gestalte ich Räume, die mehr als nur schön sind. Sie erzählen die Geschichte der Menschen, die in ihnen leben. Mein Ansatz: zuhören, verstehen, dann gestalten.</p>
+  </div>
+</div>
+
+<!-- ============================= -->
+<!-- TRANSITION → DARK              -->
+<!-- ============================= -->
+<div class="transition-section" id="trans1" style="background:var(--beige);">
+  <div class="transition-layer" id="transLayer1" style="background:var(--dark);"></div>
+  <div class="transition-text" id="transText1" style="color:var(--white);" data-de="unsere <em>projekte</em>" data-en="our <em>projects</em>">unsere <em>projekte</em></div>
+</div>
+
+<!-- ============================= -->
+<!-- PORTFOLIO (dark)               -->
+<!-- ============================= -->
+<section class="s-dark s-pad" id="portfolio">
+  <div class="portfolio-inner">
+    <div class="portfolio-head reveal">
+      <p class="eyebrow" data-de="PORTFOLIO" data-en="PORTFOLIO">PORTFOLIO</p>
+      <h2 data-de="ausgewählte arbeiten" data-en="selected works">ausgewählte arbeiten</h2>
+    </div>
+    <div class="grid-portfolio">
+      <a href="projekte/villa-serenita.html" class="gp-item gp-wide scale-in">
+        <img src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?w=1100&q=80" alt="Projekt Villa" loading="lazy">
+        <div class="gp-label">
+          <h3 data-de="villa serenità" data-en="villa serenità">villa serenità</h3>
+          <span data-de="PRIVATRESIDENZ" data-en="PRIVATE RESIDENCE">PRIVATRESIDENZ</span>
+        </div>
+      </a>
+      <a href="projekte/penthouse-muenchen.html" class="gp-item gp-tall scale-in stagger" style="--d:0.1s;">
+        <img src="https://images.unsplash.com/photo-1618219908412-a29a1bb7b86e?w=800&q=80" alt="Projekt Penthouse" loading="lazy">
+        <div class="gp-label">
+          <h3 data-de="penthouse münchen" data-en="penthouse munich">penthouse münchen</h3>
+          <span data-de="LUXUS INTERIOR" data-en="LUXURY INTERIOR">LUXUS INTERIOR</span>
+        </div>
+      </a>
+      <a href="projekte/stadtloft-berlin.html" class="gp-item scale-in stagger" style="--d:0.12s;">
+        <img src="https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?w=800&q=80" alt="Projekt Loft" loading="lazy">
+        <div class="gp-label">
+          <h3 data-de="stadtloft berlin" data-en="city loft berlin">stadtloft berlin</h3>
+          <span data-de="KOMPLETTRENOVIERUNG" data-en="FULL RENOVATION">KOMPLETTRENOVIERUNG</span>
+        </div>
+      </a>
+      <a href="projekte/boutique-hotel-alpen.html" class="gp-item scale-in stagger" style="--d:0.15s;">
+        <img src="https://images.unsplash.com/photo-1616486338812-3dadae4b4ace?w=800&q=80" alt="Projekt Boutique" loading="lazy">
+        <div class="gp-label">
+          <h3 data-de="boutique hotel alpen" data-en="boutique hotel alps">boutique hotel alpen</h3>
+          <span data-de="HOSPITALITY DESIGN" data-en="HOSPITALITY DESIGN">HOSPITALITY DESIGN</span>
+        </div>
+      </a>
+      <a href="projekte/residenz-am-see.html" class="gp-item gp-wide scale-in stagger" style="--d:0.18s;">
+        <img src="https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?w=1100&q=80" alt="Projekt Residenz" loading="lazy">
+        <div class="gp-label">
+          <h3 data-de="residenz am see" data-en="lakeside residence">residenz am see</h3>
+          <span data-de="WOHNRAUMGESTALTUNG" data-en="RESIDENTIAL DESIGN">WOHNRAUMGESTALTUNG</span>
+        </div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ============================= -->
+<!-- TRANSITION → BEIGE             -->
+<!-- ============================= -->
+<div class="transition-section" id="trans2" style="background:var(--dark);">
+  <div class="transition-layer" id="transLayer2" style="background:var(--beige);"></div>
+  <div class="transition-text" id="transText2" style="color:var(--text-dark);" data-de="lassen sie uns <em>reden</em>" data-en="let's <em>talk</em>">lassen sie uns <em>reden</em></div>
+</div>
+
+<!-- ============================= -->
+<!-- KONTAKT                        -->
+<!-- ============================= -->
+<section class="s-beige s-pad" id="kontakt">
+  <div class="kontakt-inner">
+    <div class="kontakt-left reveal">
+      <p class="eyebrow" data-de="KONTAKT" data-en="CONTACT">KONTAKT</p>
+      <h2 data-de="ihr projekt beginnt <em>hier</em>" data-en="your project starts <em>here</em>">ihr projekt beginnt <em>hier</em></h2>
+      <p data-de="Erzählen Sie uns von Ihrer Vision. Wir melden uns innerhalb von 24 Stunden bei Ihnen." data-en="Tell us about your vision. We'll get back to you within 24 hours.">Erzählen Sie uns von Ihrer Vision. Wir melden uns innerhalb von 24 Stunden bei Ihnen.</p>
+      <div class="kontakt-meta">
+        <div>
+          <div class="lab">EMAIL</div>
+          <a href="mailto:hello@fronsprojects.com">hello@fronsprojects.com</a>
+        </div>
+        <div>
+          <div class="lab" data-de="TELEFON" data-en="PHONE">TELEFON</div>
+          <span>+49 89 123 456 78</span>
+        </div>
+        <div>
+          <div class="lab">STUDIO</div>
+          <span data-de="München, Deutschland" data-en="Munich, Germany">München, Deutschland</span>
+        </div>
+      </div>
+    </div>
+    <div class="kontakt-right reveal stagger" style="--d:0.12s;">
+      <form id="contactForm" action="https://formspree.io/f/xjgzbgqo" method="POST">
+        <input type="text" name="name" placeholder="Ihr Name" data-ph-de="Ihr Name" data-ph-en="Your Name" required>
+        <input type="email" name="email" placeholder="Ihre Email" data-ph-de="Ihre Email" data-ph-en="Your Email" required>
+        <input type="text" name="project" placeholder="Projektart" data-ph-de="Projektart" data-ph-en="Project Type">
+        <textarea name="message" placeholder="Erzählen Sie uns von Ihrem Projekt..." data-ph-de="Erzählen Sie uns von Ihrem Projekt..." data-ph-en="Tell us about your project..." required></textarea>
+        <input type="hidden" name="_subject" value="Neue Projektanfrage über fronsprojects.de">
+        <input type="hidden" name="_next" value="https://fronsprojects.com/#kontakt">
+        <button type="submit" class="btn-submit" data-de="ANFRAGE SENDEN" data-en="SEND REQUEST">ANFRAGE SENDEN</button>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- ============================= -->
+<!-- FOOTER                         -->
+<!-- ============================= -->
+<footer>
+  <div class="footer-top">
+    <img src="assets/logos/logo-full-black.svg" alt="fronsprojects" class="footer-logo">
+    <div class="footer-links">
+      <a href="#" onclick="openLegal('impressum');return false;" data-de="IMPRESSUM" data-en="IMPRINT">IMPRESSUM</a>
+      <a href="#" onclick="openLegal('datenschutz');return false;" data-de="DATENSCHUTZ" data-en="PRIVACY">DATENSCHUTZ</a>
+      <a href="https://instagram.com" target="_blank" rel="noopener">INSTAGRAM</a>
+      <a href="https://pinterest.com" target="_blank" rel="noopener">PINTEREST</a>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>&copy; 2026 fronsprojects. <span data-de="Alle Rechte vorbehalten." data-en="All rights reserved.">Alle Rechte vorbehalten.</span></span>
+    <span data-de="Gestaltet mit Leidenschaft." data-en="Designed with passion.">Gestaltet mit Leidenschaft.</span>
+  </div>
+</footer>
+
+<!-- ============================= -->
+<!-- LEGAL OVERLAYS                 -->
+<!-- ============================= -->
+<div class="legal-overlay" id="impressumOverlay">
+  <div class="legal-box">
+    <button class="legal-close" onclick="closeLegal('impressum')">&times;</button>
+    <h2>impressum</h2>
+    <p><strong>fronsprojects</strong><br>Interior Design Studio<br>Musterstraße 1<br>80333 München</p>
+    <p><strong>Kontakt:</strong><br>Telefon: +49 89 123 456 78<br>E-Mail: hello@fronsprojects.com</p>
+    <p><strong>Umsatzsteuer-ID:</strong><br>Umsatzsteuer-Identifikationsnummer gemäß §27a UStG: DE XXX XXX XXX</p>
+    <p><strong>Verantwortlich für den Inhalt nach § 55 Abs. 2 RStV:</strong><br>Fabian Stirn<br>Musterstraße 1<br>80333 München</p>
+    <p><em>Hinweis: Bitte ersetzen Sie die Platzhalter-Daten durch Ihre tatsächlichen Angaben.</em></p>
+  </div>
+</div>
+<div class="legal-overlay" id="datenschutzOverlay">
+  <div class="legal-box">
+    <button class="legal-close" onclick="closeLegal('datenschutz')">&times;</button>
+    <h2>datenschutzerklärung</h2>
+    <p><strong>1. Datenschutz auf einen Blick</strong></p>
+    <p>Die folgenden Hinweise geben einen einfachen Überblick darüber, was mit Ihren personenbezogenen Daten passiert, wenn Sie diese Website besuchen.</p>
+    <p><strong>2. Allgemeine Hinweise</strong></p>
+    <p>Die Betreiber dieser Seiten nehmen den Schutz Ihrer persönlichen Daten sehr ernst. Wir behandeln Ihre personenbezogenen Daten vertraulich und entsprechend der gesetzlichen Datenschutzvorschriften sowie dieser Datenschutzerklärung.</p>
+    <p><strong>3. Datenerfassung auf dieser Website</strong></p>
+    <p>Die Datenverarbeitung auf dieser Website erfolgt durch den Websitebetreiber. Wenn Sie diese Website benutzen, werden verschiedene personenbezogene Daten erhoben. Personenbezogene Daten sind Daten, mit denen Sie persönlich identifiziert werden können.</p>
+    <p><em>Hinweis: Dies ist ein Platzhalter. Bitte erstellen Sie eine vollständige Datenschutzerklärung, die den Anforderungen der DSGVO entspricht, z.B. über einen Datenschutz-Generator.</em></p>
+  </div>
+</div>
+
+<!-- ============================= -->
+<!-- JAVASCRIPT                     -->
+<!-- ============================= -->
+<script>
+(function() {
+  'use strict';
+
+  // === SCROLL REVEAL ===
+  const obs = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('vis'); });
+  }, { threshold: 0.08, rootMargin: '0px 0px -40px 0px' });
+  document.querySelectorAll('.reveal,.reveal-left,.clip-up,.scale-in').forEach(el => obs.observe(el));
+
+  // === HEADER DARK/LIGHT SWITCH ===
+  const header = document.getElementById('header');
+  const darkZones = document.querySelectorAll('.s-dark, .transition-section');
+
+  function updateHeader() {
+    let onDark = false;
+    darkZones.forEach(z => {
+      const r = z.getBoundingClientRect();
+      if (r.top <= 50 && r.bottom >= 50) onDark = true;
+    });
+    header.classList.toggle('on-dark', onDark);
+  }
+
+  // === DIAGONAL WIPE TRANSITIONS ===
+  function setupTransition(secId, layerId, textId) {
+    const sec = document.getElementById(secId);
+    const layer = document.getElementById(layerId);
+    const text = document.getElementById(textId);
+    if (!sec || !layer || !text) return;
+
+    window.addEventListener('scroll', () => {
+      const rect = sec.getBoundingClientRect();
+      const vh = window.innerHeight;
+      const p = Math.max(0, Math.min(1, 1 - rect.top / vh));
+
+      const y1 = 100 - p * 120;
+      const y2 = 100 - p * 100;
+      layer.style.clipPath = `polygon(0 ${y1}%, 100% ${y2 + 10}%, 100% 100%, 0 100%)`;
+
+      const tOp = p < 0.3 ? 0 : p < 0.6 ? (p - 0.3) / 0.3 : 1 - (p - 0.6) / 0.4;
+      text.style.opacity = Math.max(0, Math.min(1, tOp));
+    }, { passive: true });
+  }
+  setupTransition('trans1', 'transLayer1', 'transText1');
+  setupTransition('trans2', 'transLayer2', 'transText2');
+
+  // === HERO PARALLAX ===
+  const heroVid = document.querySelector('.hero video');
+  window.addEventListener('scroll', () => {
+    const s = window.scrollY;
+    if (heroVid && s < window.innerHeight) {
+      heroVid.style.transform = `scale(${1 + s * 0.0003}) translateY(${s * 0.12}px)`;
+      heroVid.style.opacity = Math.max(0.1, 0.3 - s * 0.0003);
+    }
+    updateHeader();
+  }, { passive: true });
+  updateHeader();
+
+  // === MOBILE MENU ===
+  const menuBtn = document.getElementById('menuBtn');
+  const mainNav = document.getElementById('mainNav');
+  menuBtn.addEventListener('click', () => {
+    mainNav.classList.toggle('open');
+  });
+  mainNav.querySelectorAll('a').forEach(a => {
+    a.addEventListener('click', () => mainNav.classList.remove('open'));
+  });
+
+  // === LANGUAGE SWITCHER ===
+  let currentLang = 'de';
+  const langToggle = document.getElementById('langToggle');
+  const langSpans = langToggle.querySelectorAll('span[data-lang]');
+
+  langToggle.addEventListener('click', (e) => {
+    const target = e.target.closest('[data-lang]');
+    if (!target) return;
+    const lang = target.dataset.lang;
+    if (lang === currentLang) return;
+    currentLang = lang;
+
+    langSpans.forEach(s => s.classList.toggle('active', s.dataset.lang === lang));
+
+    // Update all elements with data-de/data-en
+    document.querySelectorAll('[data-' + lang + ']').forEach(el => {
+      const val = el.getAttribute('data-' + lang);
+      if (el.tagName === 'INPUT' || el.tagName === 'TEXTAREA') return;
+      if (val) el.innerHTML = val;
+    });
+
+    // Update placeholders
+    document.querySelectorAll('[data-ph-' + lang + ']').forEach(el => {
+      el.placeholder = el.getAttribute('data-ph-' + lang);
+    });
+
+    // Update page title
+    document.title = lang === 'de'
+      ? 'fronsprojects — interior design studio'
+      : 'fronsprojects — interior design studio';
+  });
+
+  // === CONTACT FORM (Formspree) ===
+  document.getElementById('contactForm').addEventListener('submit', function(e) {
+    e.preventDefault();
+    const form = this;
+    const btn = form.querySelector('.btn-submit');
+    const origText = btn.textContent;
+    btn.textContent = currentLang === 'de' ? 'WIRD GESENDET...' : 'SENDING...';
+    btn.disabled = true;
+
+    fetch(form.action, {
+      method: 'POST',
+      body: new FormData(form),
+      headers: { 'Accept': 'application/json' }
+    }).then(response => {
+      if (response.ok) {
+        btn.textContent = currentLang === 'de' ? 'GESENDET ✓' : 'SENT ✓';
+        btn.style.background = 'var(--accent)';
+        form.reset();
+        setTimeout(() => { btn.textContent = origText; btn.style.background = ''; btn.disabled = false; }, 3000);
+      } else {
+        btn.textContent = currentLang === 'de' ? 'FEHLER — NOCHMAL VERSUCHEN' : 'ERROR — TRY AGAIN';
+        btn.style.background = '#c0392b';
+        setTimeout(() => { btn.textContent = origText; btn.style.background = ''; btn.disabled = false; }, 3000);
+      }
+    }).catch(() => {
+      btn.textContent = currentLang === 'de' ? 'FEHLER — NOCHMAL VERSUCHEN' : 'ERROR — TRY AGAIN';
+      btn.style.background = '#c0392b';
+      setTimeout(() => { btn.textContent = origText; btn.style.background = ''; btn.disabled = false; }, 3000);
+    });
+  });
+
+  // === LEGAL OVERLAYS ===
+  window.openLegal = function(type) {
+    document.getElementById(type + 'Overlay').classList.add('active');
+    document.body.style.overflow = 'hidden';
+  };
+  window.closeLegal = function(type) {
+    document.getElementById(type + 'Overlay').classList.remove('active');
+    document.body.style.overflow = '';
+  };
+  // Close on overlay click
+  document.querySelectorAll('.legal-overlay').forEach(ov => {
+    ov.addEventListener('click', (e) => {
+      if (e.target === ov) {
+        ov.classList.remove('active');
+        document.body.style.overflow = '';
+      }
+    });
+  });
+
+  // === SMOOTH SCROLL ===
+  document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+    anchor.addEventListener('click', function(e) {
+      const target = document.querySelector(this.getAttribute('href'));
+      if (target) {
+        e.preventDefault();
+        target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    });
+  });
+
+})();
+</script>
+
+</body>
+</html>
